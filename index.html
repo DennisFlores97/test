@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Test Cirugía I</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h2 { color: #2c3e50; }
+    .question { margin-bottom: 15px; }
+    button { margin-top: 20px; padding: 10px; font-size: 16px; }
+    .result { margin-top: 30px; font-weight: bold; }
+    .incorrect { color: red; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Test de Cirugía I</h1>
+  <form id="quizForm"></form>
+  <button type="button" onclick="checkAnswers()">Finalizar Test</button>
+  <div id="result" class="result"></div>
+
+  <script>
+    const questions = [
+      {q:"¿De dónde se originan las glándulas mamarias?",options:["Bandas ectodérmicas ventrales","Ligamentos de Cooper","Glándulas de Montgomery","Conductos galactóforos"],answer:"Bandas ectodérmicas ventrales"},
+      {q:"La polimastia corresponde a:",options:["Mamas accesorias","Ausencia de glándula mamaria","Pezón invertido","Quiste mamario"],answer:"Mamas accesorias"},
+      {q:"¿Qué hormona estimula la proliferación ductal en la pubertad?",options:["Estrógenos","Progesterona","Prolactina","Oxitocina"],answer:"Estrógenos"},
+      {q:"La cola de Spence corresponde a:",options:["Extensión axilar de la mama","Ligamento suspensorio","Glándulas sebáceas de la areola","Drenaje linfático central"],answer:"Extensión axilar de la mama"},
+      {q:"Los ligamentos de Cooper brindan:",options:["Soporte estructural a la mama","Secreción hormonal","Función inmunológica","Pigmentación areolar"],answer:"Soporte estructural a la mama"},
+      {q:"La galactorrea neonatal se produce por:",options:["Hormonas maternas","Déficit de progesterona","Hipoplasia mamaria","Infección bacteriana"],answer:"Hormonas maternas"},
+      {q:"El músculo liso de la areola permite:",options:["Erección del pezón","Producción de leche","Pigmentación areolar","Soporte mamario"],answer:"Erección del pezón"},
+      {q:"La ginecomastia en varones puede ser causada por:",options:["Exceso de estrógenos","Ejercicio excesivo","Déficit de calcio","Deficiencia de vitamina D"],answer:"Exceso de estrógenos"},
+      {q:"El principal agente causal de mastitis bacteriana es:",options:["Staphylococcus aureus","Escherichia coli","Mycobacterium tuberculosis","Candida albicans"],answer:"Staphylococcus aureus"},
+      {q:"La enfermedad de Mondor corresponde a:",options:["Tromboflebitis de venas superficiales","Fibroadenoma mamario","Quiste mamario simple","Mastitis recurrente"],answer:"Tromboflebitis de venas superficiales"},
+      {q:"El calostro es rico en:",options:["Anticuerpos","Proteínas de transporte","Estrógenos","Glucosa"],answer:"Anticuerpos"},
+      {q:"La hormona que provoca la eyección láctea es:",options:["Oxitocina","Estrógenos","Progesterona","Testosterona"],answer:"Oxitocina"},
+      {q:"La inversión del pezón puede tratarse con:",options:["Cirugía subareolar","Antibióticos","Radioterapia","Ejercicio físico"],answer:"Cirugía subareolar"},
+      {q:"Un fibroadenoma menor a 3 cm en mujer joven suele manejarse con:",options:["Observación","Mastectomía","Quimioterapia","Radioterapia"],answer:"Observación"},
+      {q:"El carcinoma lobulillar in situ es:",options:["Marcador de riesgo bilateral","Lesión benigna sin riesgo","Quiste simple","Infección mamaria"],answer:"Marcador de riesgo bilateral"},
+      {q:"La mutación BRCA1 se asocia con:",options:["Cáncer de mama y ovario","Tuberculosis","Fibroadenoma","Mastitis"],answer:"Cáncer de mama y ovario"},
+      {q:"El hallazgo de piel de naranja en mama es:",options:["Signo de cáncer de mama","Signo de mastitis leve","Signo de fibroadenoma","Signo de ectasia ductal"],answer:"Signo de cáncer de mama"},
+      {q:"La biopsia por aguja gruesa permite:",options:["Mejor valoración arquitectural","Drenar abscesos","Tratar fibroadenomas","Eliminar quistes"],answer:"Mejor valoración arquitectural"},
+      {q:"La mastectomía radical modificada de Patey incluye:",options:["Extirpar mama y ganglios axilares","Solo resección del tumor","Resección de piel y pezón solamente","Ninguna de las anteriores"],answer:"Extirpar mama y ganglios axilares"},
+      {q:"La radioterapia en cáncer inicial reduce la mortalidad en:",options:["5-7%","1%","15%","25%"],answer:"5-7%"},
+      {q:"El tratamiento hormonal para posmenopáusicas con cáncer de mama ER+ es:",options:["Inhibidores de aromatasa","Tamoxifeno","Quimioterapia","Progesterona"],answer:"Inhibidores de aromatasa"},
+      {q:"La enfermedad de Paget se caracteriza por:",options:["Erupción eccematosa en pezón","Quiste mamario","Fibroadenoma","Mastitis"],answer:"Erupción eccematosa en pezón"},
+      {q:"El tumor tubular de mama tiene:",options:["Excelente pronóstico","Mala evolución","Alto riesgo metastásico","Pronóstico intermedio"],answer:"Excelente pronóstico"},
+      {q:"El carcinoma ductal invasivo representa:",options:["80% de los casos","10% de los casos","2% de los casos","50% de los casos"],answer:"80% de los casos"},
+      {q:"El carcinoma lobulillar invasivo se caracteriza por:",options:["Células en anillo de sello","Formación de necrosis central","Quistes simples","Fibrosis leve"],answer:"Células en anillo de sello"},
+      {q:"La técnica de ganglio centinela se usa para:",options:["Identificar drenaje linfático","Resecar fibroadenomas","Medir hormonas","Tratar mastitis"],answer:"Identificar drenaje linfático"},
+      {q:"El riesgo acumulativo de cáncer de mama en mujeres es de:",options:["12%","1%","25%","50%"],answer:"12%"},
+      {q:"La terapia de reemplazo hormonal combinada aumenta el riesgo de:",options:["Cáncer de mama","Fibroadenoma","Mastitis","Amastia"],answer:"Cáncer de mama"},
+      {q:"El síndrome de Poland se caracteriza por:",options:["Hipoplasia mamaria y defectos costales","Ginecomastia","Fibroadenomas múltiples","Quistes simples"],answer:"Hipoplasia mamaria y defectos costales"},
+      {q:"La prolactina tiene como función principal:",options:["Lactogénesis","Eyección de la leche","Pigmentación areolar","Crecimiento ductal"],answer:"Lactogénesis"}
+    ];
+
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    const quizForm = document.getElementById("quizForm");
+    questions.forEach((item, index) => {
+      const div = document.createElement("div");
+      div.classList.add("question");
+      div.innerHTML = `<h2>${index + 1}. ${item.q}</h2>`;
+      shuffle([...item.options]).forEach(opt => {
+        div.innerHTML += `<label><input type="radio" name="q${index}" value="${opt}"> ${opt}</label><br>`;
+      });
+      quizForm.appendChild(div);
+    });
+
+    function checkAnswers() {
+      let score = 0;
+      let incorrect = [];
+      questions.forEach((item, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        if (selected) {
+          if (selected.value === item.answer) {
+            score++;
+          } else {
+            incorrect.push(`${index + 1}. ${item.q} → Correcta: ${item.answer}`);
+          }
+        } else {
+          incorrect.push(`${index + 1}. ${item.q} → Correcta: ${item.answer}`);
+        }
+      });
+      let resultText = `Tu puntaje: ${score} / ${questions.length}`;
+      if (incorrect.length > 0) {
+        resultText += `<div class="incorrect"><h3>Preguntas falladas:</h3><ul>`;
+        incorrect.forEach(i => resultText += `<li>${i}</li>`);
+        resultText += `</ul></div>`;
+      }
+      document.getElementById("result").innerHTML = resultText;
+    }
+  </script>
+</body>
+</html>
